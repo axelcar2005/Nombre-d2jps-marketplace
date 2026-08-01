@@ -1,0 +1,1287 @@
+/* ======================================================
+   PÁGINA DE REPUTACIÓN
+====================================================== */
+
+.reputation-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      circle at 72% -10%,
+      rgba(124, 58, 237, 0.13),
+      transparent 30%
+    ),
+    #06070b;
+}
+
+.reputation-container {
+  width: min(
+    1540px,
+    calc(100% - 38px)
+  );
+  margin: 0 auto;
+  padding: 20px 0 46px;
+}
+
+/* HERO */
+
+.reputation-hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 300px;
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr) 350px;
+  align-items: center;
+  gap: 40px;
+  padding: 40px;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      circle at 80% 20%,
+      rgba(124, 58, 237, 0.27),
+      transparent 32%
+    ),
+    linear-gradient(
+      135deg,
+      #0b0d14,
+      #11101d 64%,
+      #18101e
+    );
+  border:
+    1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+}
+
+.reputation-hero-grid {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  opacity: 0.18;
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 1px
+    );
+  background-size: 40px 40px;
+}
+
+.reputation-hero-glow {
+  position: absolute;
+  z-index: -1;
+  right: -100px;
+  bottom: -180px;
+  width: 440px;
+  height: 440px;
+  background: rgba(34, 197, 94, 0.12);
+  border-radius: 50%;
+  filter: blur(120px);
+}
+
+.reputation-user {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.reputation-avatar {
+  position: relative;
+  width: 115px;
+  height: 115px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  color: white;
+  background:
+    linear-gradient(
+      135deg,
+      #8a48e9,
+      #32b8b5
+    );
+  border:
+    4px solid rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+  font-size: 31px;
+  font-weight: 850;
+  box-shadow:
+    0 20px 60px
+    rgba(0, 0, 0, 0.28);
+}
+
+.reputation-avatar > span {
+  position: absolute;
+  right: 1px;
+  bottom: 4px;
+  width: 33px;
+  height: 33px;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: #22c55e;
+  border: 4px solid #10101a;
+  border-radius: 50%;
+}
+
+.reputation-user-content {
+  min-width: 0;
+}
+
+.reputation-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  color: #c9b6ff;
+  background:
+    rgba(124, 58, 237, 0.1);
+  border:
+    1px solid rgba(139, 92, 246, 0.21);
+  border-radius: 999px;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.reputation-name {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 16px;
+}
+
+.reputation-name h1 {
+  margin: 0;
+  font-size:
+    clamp(36px, 4vw, 55px);
+  letter-spacing: -2px;
+}
+
+.reputation-name > span {
+  padding: 6px 8px;
+  color: #52df8d;
+  background:
+    rgba(34, 197, 94, 0.08);
+  border:
+    1px solid rgba(34, 197, 94, 0.13);
+  border-radius: 7px;
+  font-size: 7px;
+  font-weight: 750;
+}
+
+.reputation-user-content > p {
+  max-width: 650px;
+  margin: 10px 0 0;
+  color: #949cab;
+  font-size: 10px;
+  line-height: 1.65;
+}
+
+.reputation-user-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 19px;
+}
+
+.reputation-user-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #747c8c;
+  font-size: 7px;
+}
+
+.reputation-user-meta svg {
+  color: #9e7af4;
+}
+
+.reputation-rating-card {
+  padding: 24px;
+  background:
+    rgba(8, 10, 16, 0.73);
+  border:
+    1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+  backdrop-filter: blur(15px);
+}
+
+.reputation-rating-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #838b99;
+  font-size: 8px;
+}
+
+.reputation-rating-top svg {
+  color: #f4c74f;
+}
+
+.reputation-rating-card > strong {
+  display: block;
+  margin-top: 11px;
+  font-size: 40px;
+  letter-spacing: -1.5px;
+}
+
+.reputation-stars {
+  display: flex;
+  gap: 3px;
+  margin-top: 5px;
+  color: #f5c542;
+}
+
+.reputation-rating-card
+  > span {
+  display: block;
+  margin-top: 8px;
+  color: #6f7787;
+  font-size: 7px;
+}
+
+.reputation-positive-bar {
+  margin-top: 18px;
+  padding-top: 17px;
+  border-top:
+    1px solid rgba(255, 255, 255, 0.07);
+}
+
+.reputation-positive-bar
+  > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  color: #777f8f;
+  font-size: 7px;
+}
+
+.reputation-positive-bar strong {
+  color: #4ce18d;
+}
+
+.reputation-bar {
+  height: 6px;
+  margin-top: 8px;
+  overflow: hidden;
+  background:
+    rgba(255, 255, 255, 0.06);
+  border-radius: 999px;
+}
+
+.reputation-bar span {
+  display: block;
+  height: 100%;
+  background:
+    linear-gradient(
+      90deg,
+      #22c55e,
+      #4ade80
+    );
+  border-radius: inherit;
+}
+
+/* RESUMEN */
+
+.reputation-summary {
+  display: grid;
+  grid-template-columns:
+    repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.reputation-summary article {
+  min-height: 108px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 18px;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(14, 17, 24, 0.97),
+      rgba(9, 12, 18, 0.98)
+    );
+  border:
+    1px solid rgba(255, 255, 255, 0.075);
+  border-radius: 14px;
+}
+
+.reputation-summary-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+}
+
+.reputation-summary-icon.operations {
+  color: #a888ff;
+  background:
+    rgba(124, 58, 237, 0.11);
+}
+
+.reputation-summary-icon.positive {
+  color: #4ce18d;
+  background:
+    rgba(34, 197, 94, 0.09);
+}
+
+.reputation-summary-icon.response {
+  color: #5ed8f5;
+  background:
+    rgba(6, 182, 212, 0.09);
+}
+
+.reputation-summary-icon.rank {
+  color: #f3c54b;
+  background:
+    rgba(245, 158, 11, 0.09);
+}
+
+.reputation-summary
+  article
+  > div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.reputation-summary
+  article
+  > div
+  > span {
+  color: #737b8b;
+  font-size: 7px;
+}
+
+.reputation-summary
+  article
+  > div
+  > strong {
+  margin-top: 5px;
+  font-size: 17px;
+}
+
+.reputation-summary small {
+  margin-top: 4px;
+  color: #626a7a;
+  font-size: 6px;
+}
+
+/* LAYOUT */
+
+.reputation-layout {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr) 330px;
+  gap: 17px;
+  margin-top: 18px;
+}
+
+.reputation-reviews-panel,
+.reputation-breakdown,
+.reputation-badges {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(14, 17, 24, 0.97),
+      rgba(9, 12, 18, 0.98)
+    );
+  border:
+    1px solid rgba(255, 255, 255, 0.075);
+  border-radius: 15px;
+}
+
+.reputation-reviews-panel {
+  min-width: 0;
+  padding: 20px;
+}
+
+.reputation-panel-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.reputation-panel-heading
+  > div
+  > span {
+  color: #8873bf;
+  font-size: 7px;
+  font-weight: 750;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.reputation-panel-heading h2 {
+  margin: 5px 0 0;
+  font-size: 19px;
+}
+
+.reputation-panel-heading
+  > span {
+  color: #6e7686;
+  font-size: 7px;
+}
+
+.reputation-toolbar {
+  display: grid;
+  grid-template-columns:
+    minmax(230px, 1fr)
+    190px
+    190px
+    auto;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.reputation-search {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
+  color: #747c8c;
+  background: #090c12;
+  border:
+    1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+}
+
+.reputation-search:focus-within {
+  border-color:
+    rgba(139, 92, 246, 0.43);
+}
+
+.reputation-search input {
+  width: 100%;
+  color: white;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 8px;
+}
+
+.reputation-search button {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  color: #969dab;
+  background:
+    rgba(255, 255, 255, 0.04);
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.reputation-select {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.reputation-select
+  > svg:first-child {
+  position: absolute;
+  z-index: 2;
+  left: 10px;
+  color: #9d7af5;
+  pointer-events: none;
+}
+
+.reputation-select select {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 32px 0 33px;
+  color: #cbd0d9;
+  background: #090c12;
+  border:
+    1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  outline: none;
+  appearance: none;
+  cursor: pointer;
+  font-size: 8px;
+}
+
+.reputation-select
+  > svg:last-child {
+  position: absolute;
+  right: 10px;
+  color: #747c8c;
+  pointer-events: none;
+}
+
+.reputation-reset {
+  min-height: 42px;
+  padding: 0 13px;
+  color: #c7cbd4;
+  background:
+    rgba(255, 255, 255, 0.035);
+  border:
+    1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.reputation-results {
+  margin: 18px 0 9px;
+  color: #707888;
+  font-size: 7px;
+}
+
+.reputation-review-list {
+  display: grid;
+  gap: 9px;
+}
+
+.reputation-review-card {
+  display: grid;
+  grid-template-columns:
+    48px minmax(0, 1fr);
+  gap: 13px;
+  padding: 15px;
+  background:
+    rgba(255, 255, 255, 0.018);
+  border:
+    1px solid rgba(255, 255, 255, 0.065);
+  border-radius: 12px;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.reputation-review-card:hover {
+  transform: translateY(-2px);
+  border-color:
+    rgba(139, 92, 246, 0.22);
+}
+
+.reputation-review-avatar {
+  position: relative;
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  color: white;
+  background:
+    linear-gradient(
+      135deg,
+      #8045e8,
+      #39b9b6
+    );
+  border-radius: 50%;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.reputation-review-avatar.blue {
+  background:
+    linear-gradient(
+      135deg,
+      #4f46e5,
+      #2984da
+    );
+}
+
+.reputation-review-avatar.cyan {
+  background:
+    linear-gradient(
+      135deg,
+      #5b5bd6,
+      #2cc6bf
+    );
+}
+
+.reputation-review-avatar.green {
+  background:
+    linear-gradient(
+      135deg,
+      #7c3aed,
+      #2bb673
+    );
+}
+
+.reputation-review-avatar.orange {
+  background:
+    linear-gradient(
+      135deg,
+      #ea580c,
+      #f2a23b
+    );
+}
+
+.reputation-review-avatar.red {
+  background:
+    linear-gradient(
+      135deg,
+      #be123c,
+      #ef4444
+    );
+}
+
+.reputation-review-avatar
+  > span {
+  position: absolute;
+  right: -2px;
+  bottom: 0;
+  width: 17px;
+  height: 17px;
+  display: grid;
+  place-items: center;
+  color: #4ce18d;
+  background: #0b0e14;
+  border-radius: 50%;
+}
+
+.reputation-review-content {
+  min-width: 0;
+}
+
+.reputation-review-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.reputation-review-top
+  > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.reputation-review-top strong {
+  font-size: 9px;
+}
+
+.reputation-review-top
+  > div
+  > span,
+.reputation-review-top
+  > span {
+  margin-top: 3px;
+  color: #687080;
+  font-size: 6px;
+}
+
+.reputation-review-rating {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 9px;
+}
+
+.reputation-review-rating
+  > div {
+  display: flex;
+  gap: 2px;
+  color: #f4c64f;
+}
+
+.reputation-review-rating
+  > span,
+.reputation-modal-rating
+  > span {
+  padding: 4px 6px;
+  border-radius: 6px;
+  font-size: 6px;
+  font-weight: 750;
+}
+
+.reputation-review-rating
+  > span.positive,
+.reputation-modal-rating
+  > span.positive {
+  color: #4ce18d;
+  background:
+    rgba(34, 197, 94, 0.08);
+}
+
+.reputation-review-rating
+  > span.neutral,
+.reputation-modal-rating
+  > span.neutral {
+  color: #f1ba4b;
+  background:
+    rgba(245, 158, 11, 0.09);
+}
+
+.reputation-review-rating
+  > span.negative,
+.reputation-modal-rating
+  > span.negative {
+  color: #fb7185;
+  background:
+    rgba(244, 63, 94, 0.09);
+}
+
+.reputation-review-content h3 {
+  margin: 11px 0 0;
+  font-size: 11px;
+}
+
+.reputation-review-content
+  > p {
+  margin: 7px 0 0;
+  color: #858d9c;
+  font-size: 8px;
+  line-height: 1.6;
+}
+
+.reputation-review-product {
+  display: grid;
+  grid-template-columns:
+    27px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 9px;
+  color: #a17df7;
+  background:
+    rgba(255, 255, 255, 0.022);
+  border-radius: 8px;
+}
+
+.reputation-review-product
+  > div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.reputation-review-product
+  > div
+  > span {
+  color: #687080;
+  font-size: 6px;
+}
+
+.reputation-review-product
+  > div
+  > strong {
+  overflow: hidden;
+  margin-top: 3px;
+  color: #d7dbe3;
+  font-size: 7px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reputation-review-product
+  > span {
+  color: #646c7c;
+  font-size: 6px;
+}
+
+.reputation-review-actions {
+  display: flex;
+  gap: 7px;
+  margin-top: 11px;
+}
+
+.reputation-review-actions button {
+  min-height: 31px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 10px;
+  color: #aeb4bf;
+  background:
+    rgba(255, 255, 255, 0.025);
+  border:
+    1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 6px;
+  font-weight: 700;
+}
+
+.reputation-review-actions
+  button.active {
+  color: #a987ff;
+  background:
+    rgba(124, 58, 237, 0.09);
+  border-color:
+    rgba(139, 92, 246, 0.18);
+}
+
+.reputation-empty {
+  min-height: 360px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  color: #9478e2;
+  text-align: center;
+}
+
+.reputation-empty h3 {
+  margin: 14px 0 7px;
+  color: white;
+  font-size: 15px;
+}
+
+.reputation-empty p {
+  margin: 0;
+  color: #727a8a;
+  font-size: 8px;
+}
+
+.reputation-empty button {
+  min-height: 38px;
+  margin-top: 16px;
+  padding: 0 13px;
+  color: white;
+  background: #722bea;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 8px;
+}
+
+/* COLUMNA DERECHA */
+
+.reputation-side-column {
+  align-self: start;
+  position: sticky;
+  top: 94px;
+  display: grid;
+  gap: 12px;
+}
+
+.reputation-breakdown,
+.reputation-badges {
+  padding: 17px;
+}
+
+.reputation-side-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 15px;
+}
+
+.reputation-side-heading
+  > svg {
+  color: #a17df7;
+}
+
+.reputation-side-heading
+  > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.reputation-side-heading h2 {
+  margin: 0;
+  font-size: 11px;
+}
+
+.reputation-side-heading span {
+  margin-top: 3px;
+  color: #697181;
+  font-size: 6px;
+}
+
+.reputation-breakdown article {
+  display: grid;
+  grid-template-columns:
+    88px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.reputation-breakdown
+  article
+  > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #828a99;
+  font-size: 7px;
+}
+
+.reputation-breakdown
+  article
+  > div {
+  height: 5px;
+  overflow: hidden;
+  background:
+    rgba(255, 255, 255, 0.06);
+  border-radius: 999px;
+}
+
+.reputation-breakdown
+  article
+  > div
+  > span {
+  display: block;
+  height: 100%;
+  background: #7c3aed;
+  border-radius: inherit;
+}
+
+.reputation-breakdown
+  article
+  > strong {
+  font-size: 7px;
+}
+
+.reputation-badges article {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 0;
+  border-top:
+    1px solid rgba(255, 255, 255, 0.065);
+}
+
+.reputation-badges
+  article
+  > span {
+  width: 37px;
+  height: 37px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+}
+
+.reputation-badges .gold {
+  color: #f4c64f;
+  background:
+    rgba(245, 158, 11, 0.09);
+}
+
+.reputation-badges .green {
+  color: #4ce18d;
+  background:
+    rgba(34, 197, 94, 0.09);
+}
+
+.reputation-badges .purple {
+  color: #a987ff;
+  background:
+    rgba(124, 58, 237, 0.11);
+}
+
+.reputation-badges
+  article
+  > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.reputation-badges strong {
+  font-size: 8px;
+}
+
+.reputation-badges small {
+  margin-top: 4px;
+  color: #687080;
+  font-size: 6px;
+}
+
+.reputation-safety {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 17px;
+  color: #4ce18d;
+  background:
+    rgba(34, 197, 94, 0.04);
+  border:
+    1px solid rgba(34, 197, 94, 0.1);
+  border-radius: 14px;
+}
+
+.reputation-safety
+  > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.reputation-safety strong {
+  color: #d9dee5;
+  font-size: 9px;
+}
+
+.reputation-safety p {
+  margin: 6px 0 0;
+  color: #748079;
+  font-size: 7px;
+  line-height: 1.55;
+}
+
+/* MODAL */
+
+.reputation-modal-backdrop {
+  position: fixed;
+  z-index: 1300;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background:
+    rgba(3, 4, 7, 0.82);
+  backdrop-filter: blur(12px);
+}
+
+.reputation-modal {
+  position: relative;
+  width: min(570px, 100%);
+  max-height:
+    calc(100vh - 40px);
+  overflow: auto;
+  padding: 27px;
+  background:
+    linear-gradient(
+      180deg,
+      #10131b,
+      #090c12
+    );
+  border:
+    1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 17px;
+  box-shadow:
+    0 35px 90px
+    rgba(0, 0, 0, 0.55);
+}
+
+.reputation-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  color: #c7cbd4;
+  background:
+    rgba(255, 255, 255, 0.035);
+  border:
+    1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.reputation-modal-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-right: 40px;
+}
+
+.reputation-modal-author
+  > div:last-child {
+  display: flex;
+  flex-direction: column;
+}
+
+.reputation-modal-author
+  > div
+  > span {
+  color: #6f7787;
+  font-size: 7px;
+}
+
+.reputation-modal-author h2 {
+  margin: 5px 0 0;
+  font-size: 22px;
+}
+
+.reputation-modal-rating {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.reputation-modal-rating
+  > div {
+  display: flex;
+  gap: 3px;
+  color: #f4c64f;
+}
+
+.reputation-modal > h3 {
+  margin: 18px 0 0;
+  font-size: 16px;
+}
+
+.reputation-modal > p {
+  margin: 9px 0 0;
+  color: #8b93a2;
+  font-size: 8px;
+  line-height: 1.65;
+}
+
+.reputation-modal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.reputation-modal-grid article {
+  min-height: 62px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px;
+  background:
+    rgba(255, 255, 255, 0.022);
+  border:
+    1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 9px;
+}
+
+.reputation-modal-grid svg {
+  color: #9e79f4;
+}
+
+.reputation-modal-grid
+  article
+  > div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.reputation-modal-grid span {
+  color: #6d7585;
+  font-size: 6px;
+}
+
+.reputation-modal-grid strong {
+  overflow: hidden;
+  margin-top: 4px;
+  font-size: 8px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reputation-modal-transaction {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 12px;
+  color: #4ce18d;
+  background:
+    rgba(34, 197, 94, 0.04);
+  border:
+    1px solid rgba(34, 197, 94, 0.1);
+  border-radius: 9px;
+}
+
+.reputation-modal-transaction
+  > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.reputation-modal-transaction span {
+  color: #75817b;
+  font-size: 6px;
+}
+
+.reputation-modal-transaction strong {
+  margin-top: 4px;
+  color: #d5dae1;
+  font-size: 8px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1150px) {
+  .reputation-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .reputation-side-column {
+    position: static;
+    grid-template-columns:
+      repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 950px) {
+  .reputation-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .reputation-summary {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .reputation-toolbar {
+    grid-template-columns:
+      1fr 1fr;
+  }
+
+  .reputation-reset {
+    grid-column: 1 / -1;
+  }
+
+  .reputation-side-column {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .reputation-container {
+    width: min(
+      100% - 24px,
+      1540px
+    );
+  }
+
+  .reputation-hero {
+    padding: 27px 21px;
+  }
+
+  .reputation-user {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .reputation-name {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .reputation-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .reputation-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .reputation-review-product {
+    grid-template-columns:
+      27px minmax(0, 1fr);
+  }
+
+  .reputation-review-product
+    > span {
+    grid-column: 2;
+  }
+
+  .reputation-modal-grid {
+    grid-template-columns: 1fr;
+  }
+}
